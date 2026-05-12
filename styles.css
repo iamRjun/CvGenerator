@@ -3,18 +3,14 @@ body {
     padding: 0px;
 }
 
-.header {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-}
-
-
 .header{
     background-color: black;
     padding: 15px 30px;
     margin: 0px;
     color: white;
+    display: flex;
+    align-items: center;
+    gap: 20px;
 }
 
 .actions {
