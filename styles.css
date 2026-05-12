@@ -3,6 +3,13 @@ body {
     padding: 0px;
 }
 
+.header {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+    
+}
+
 .header,
 .header h2{
     background-color: black;
