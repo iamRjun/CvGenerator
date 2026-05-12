@@ -6,14 +6,19 @@ body {
 .header {
     display: flex;
     align-items: center;
-    margin-left: auto;
-    
+    gap: 20px;
 }
 
-.header,
-.header h2{
+
+.header{
     background-color: black;
-    padding: 0px;
+    padding: 15px 30px;
     margin: 0px;
     color: white;
+}
+
+.actions {
+    display:flex;
+    margin-left: auto;
+    gap: 10px;
 }
