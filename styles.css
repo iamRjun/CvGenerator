@@ -4,7 +4,7 @@ body {
 }
 
 .header{
-    background-color: black;
+    background-color: #1a1a1a;
     padding: 15px 30px;
     margin: 0px;
     color: white;
@@ -43,3 +43,12 @@ body {
     margin: 0;
     padding: 0;
 } 
+
+.btn-first {
+    cursor: pointer;
+
+}
+
+.btn-second {
+    cursor: pointer;
+}
