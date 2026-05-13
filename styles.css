@@ -16,5 +16,24 @@ body {
 .actions {
     display:flex;
     margin-left: auto;
-    gap: 10px;
+    gap: 5px;
 }
+
+.logo-icon {
+    font-size: 20px;
+    font-weight: bold;
+    background-color: orange;
+}
+
+.info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+}
+
+.info h2, 
+.info p {
+    margin: 0;
+    padding: 0;
+} 
