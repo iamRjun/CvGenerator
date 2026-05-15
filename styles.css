@@ -46,9 +46,15 @@ body {
 
 .btn-first {
     cursor: pointer;
+    display: flex;
+    align-items: center;
+    border-radius: 6px;
 
 }
 
 .btn-second {
     cursor: pointer;
+    display: flex;
+    align-items: center;
+    border-radius: 6px;
 }
