@@ -5,12 +5,15 @@ body {
 
 .header{
     background-color: #1a1a1a;
-    padding: 15px 30px;
+    padding: 1.5rem 2rem;
     margin: 0px;
     color: white;
     display: flex;
     align-items: center;
     gap: 20px;
+    position: sticky;
+    z-index: 100;
+
 }
 
 .actions {
