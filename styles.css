@@ -19,7 +19,7 @@ body {
 .actions {
     display:flex;
     margin-left: auto;
-    gap: 5px;
+    gap: .75rem;
 }
 
 .logo-icon {
@@ -47,17 +47,37 @@ body {
     padding: 0;
 } 
 
-.btn-first {
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    border-radius: 6px;
 
+.btn-first {
+    color: #ffffff;
+    background: #6c63ff;
+    border: 1px solid #5848e5;
+    transition: 0.3s ease;
+}
+
+.btn-first:hover {
+    background: #5848e5;
+    border-color: #4637c9;
 }
 
 .btn-second {
+    background: #ff7b54;
+    color: #fff;
+    border: 1px solid #ff6333;
+    transition: 0.3s ease;
+}
+
+.btn-second:hover {
+    background: #ff6333;
+    border-color: #e14f24;
+}
+
+.btn-first, .btn-second {
     cursor: pointer;
     display: flex;
     align-items: center;
     border-radius: 6px;
+    padding: .625rem 1.25rem;
+    gap: .5rem;
 }
+
