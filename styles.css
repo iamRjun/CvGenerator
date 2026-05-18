@@ -50,14 +50,14 @@ body {
 
 .btn-first {
     color: #ffffff;
-    background: #6c63ff;
-    border: 1px solid #5848e5;
+    background: #3a3a3a;      
+    border: 1px solid #4a4a4a;
     transition: 0.3s ease;
 }
 
 .btn-first:hover {
-    background: #5848e5;
-    border-color: #4637c9;
+    background: #565050;      
+    border-color: #383838;
 }
 
 .btn-second {
