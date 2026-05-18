@@ -5,7 +5,7 @@ body {
 
 .header{
     background-color: #1a1a1a;
-    padding: 1.5rem 2rem;
+    padding: 1.78rem 2rem;
     margin: 0px;
     color: white;
     display: flex;
@@ -79,5 +79,7 @@ body {
     border-radius: 6px;
     padding: .625rem 1.25rem;
     gap: .5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
 }
 
