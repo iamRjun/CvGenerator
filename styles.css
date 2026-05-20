@@ -83,3 +83,18 @@ body {
     font-weight: 500;
 }
 
+.main-container {
+    display: grid;
+    grid-template-columns: 500px 1fr;
+}
+
+.form-panel {
+    overflow-y: auto;
+    height: calc(100vh - 80px);
+
+}
+
+.form-preview {
+    overflow-y: auto;
+    height: calc(100vh - 80px);
+}
