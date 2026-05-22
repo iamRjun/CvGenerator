@@ -98,3 +98,11 @@ body {
     overflow-y: auto;
     height: calc(100vh - 80px);
 }
+
+.section-content {
+  display: none;
+}
+
+.form-section.open .section-content {
+  display: block;
+}
