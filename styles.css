@@ -114,12 +114,24 @@ body {
 
 .form-container {
     padding: 2rem;
+    background:rgb(237, 237, 237);
 }
 
 .form-section {
     margin-bottom: 1.5rem;
+    background: rgb(255, 255, 255);
+    border-radius: 12px;
+    overflow: hidden;
 }
 
 .section-header {
     width: 100%;
+    border-style: none;
+    border-width: medium;
+    border-style: none;
+    border-color: currentcolor;
+    justify-content: space-between;
+    align-items: center;
+    display: flex;
+    background: rgb(255, 255, 255);
 }
