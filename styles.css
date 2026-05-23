@@ -124,6 +124,11 @@ body {
     overflow: hidden;
 }
 
+.section-title {
+    align-items:center;
+    gap: .75rem;
+    display: flex;
+}
 .section-header {
     width: 100%;
     border-style: none;
