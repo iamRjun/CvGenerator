@@ -86,6 +86,7 @@ body {
 .main-container {
     display: grid;
     grid-template-columns: 500px 1fr;
+    background:#e5e5e5
 }
 
 .form-panel {
@@ -114,7 +115,6 @@ body {
 
 .form-container {
     padding: 2rem;
-    background:rgb(237, 237, 237);
 }
 
 .form-section {
