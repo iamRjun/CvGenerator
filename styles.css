@@ -140,3 +140,11 @@ body {
     display: flex;
     background: rgb(255, 255, 255);
 }
+
+.section-header:hover {
+    background: #fdfbf7;
+}
+
+.chevron.rotate {
+    transform: rotate(180deg);
+}
