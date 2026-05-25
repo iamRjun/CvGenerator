@@ -18,13 +18,188 @@ buttons.forEach((button, index) => {
   });
 });
 
+function createIcon(pathsData, width = 18, height = 18) {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("width", width);
+  svg.setAttribute("height", height);
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("fill", "none");
+  svg.setAttribute("stroke", "currentColor");
+  svg.setAttribute("stroke-width", "2");
+
+  if (Array.isArray(pathsData)) {
+    pathsData.forEach((pathData) => {
+      const path = document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        "path",
+      );
+      path.setAttribute("d", pathData);
+      svg.appendChild(path);
+    });
+  } else {
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", pathsData);
+    svg.appendChild(path);
+  }
+
+  return svg;
+}
+
+const emailPaths = [
+  "M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z",
+  "M22 6l-10 7L2 6",
+];
+
+const phonePath =
+  "M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z";
+
+const locationPaths = [
+  "M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z",
+  "M12 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4z",
+];
+
+const linkedinPaths = [
+  "M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z",
+  "M2 9h4v12H2z",
+  "M4 4a2 2 0 1 0 0-4 2 2 0 0 0 0 4z",
+];
+
+const portfolioPath =
+  "M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z";
+
+function createContactItem(icon, text, fieldType) {
+  const contactItem = document.createElement("div");
+  contactItem.className = `cv-contact-item ${fieldType}`;
+  contactItem.appendChild(icon);
+
+  const textNode = document.createTextNode(text);
+  contactItem.appendChild(textNode);
+
+  return contactItem;
+}
+
+function updateContactField(fieldId, fieldType, icon, getDisplayText) {
+  const input = document.getElementById(fieldId);
+  const contactContainer = document.querySelector(".cv-contact");
+  const existingItem = document.querySelector(`.cv-contact-item.${fieldType}`);
+
+  if (!input) return;
+
+  const value = input.value.trim();
+
+  if (value === "") {
+    if (existingItem) {
+      existingItem.remove();
+    }
+  } else {
+    const displayText = getDisplayText ? getDisplayText(value) : value;
+
+    if (existingItem) {
+      existingItem.innerHTML = "";
+      existingItem.appendChild(icon);
+      existingItem.appendChild(document.createTextNode(displayText));
+    } else {
+      const newItem = createContactItem(icon, displayText, fieldType);
+      contactContainer.appendChild(newItem);
+    }
+  }
+}
+
 const nameInput = document.getElementById("fullName");
 const cvName = document.querySelector(".cv-name");
 
-nameInput.addEventListener("input", () => {
-  if (nameInput.value === "") {
-    cvName.textContent = "Your Name";
-  } else {
-    cvName.textContent = nameInput.value;
-  }
-});
+if (nameInput && cvName) {
+  nameInput.addEventListener("input", () => {
+    if (nameInput.value === "") {
+      cvName.textContent = "Your Name";
+    } else {
+      cvName.textContent = nameInput.value;
+    }
+  });
+}
+
+const titleInput = document.getElementById("title");
+const cvTitle = document.querySelector(".cv-title");
+
+if (titleInput && cvTitle) {
+  titleInput.addEventListener("input", () => {
+    if (titleInput.value === "") {
+      cvTitle.textContent = "Your Professional Title";
+    } else {
+      cvTitle.textContent = titleInput.value;
+    }
+  });
+}
+
+const emailInput = document.getElementById("email");
+if (emailInput) {
+  emailInput.addEventListener("input", () => {
+    const emailIcon = createIcon(emailPaths);
+    updateContactField("email", "email-field", emailIcon, (val) => val);
+  });
+}
+
+const phoneInput = document.getElementById("phone");
+if (phoneInput) {
+  phoneInput.addEventListener("input", () => {
+    const phoneIcon = createIcon(phonePath);
+    updateContactField("phone", "phone-field", phoneIcon, (val) => val);
+  });
+}
+
+const locationInput = document.getElementById("location");
+if (locationInput) {
+  locationInput.addEventListener("input", () => {
+    const locationIcon = createIcon(locationPaths);
+    updateContactField(
+      "location",
+      "location-field",
+      locationIcon,
+      (val) => val,
+    );
+  });
+}
+
+const linkedinInput = document.getElementById("linkedin");
+if (linkedinInput) {
+  linkedinInput.addEventListener("input", () => {
+    const linkedinIcon = createIcon(linkedinPaths);
+    updateContactField(
+      "linkedin",
+      "linkedin-field",
+      linkedinIcon,
+      (val) => val,
+    );
+  });
+}
+
+const portfolioInput = document.getElementById("portfolio");
+if (portfolioInput) {
+  portfolioInput.addEventListener("input", () => {
+    const portfolioIcon = createIcon(portfolioPath);
+    updateContactField(
+      "portfolio",
+      "portfolio-field",
+      portfolioIcon,
+      (val) => val,
+    );
+  });
+}
+
+const summaryInput = document.getElementById("summary");
+const cvBody = document.querySelector(".cv-body");
+
+if (summaryInput && cvBody) {
+  summaryInput.addEventListener("input", () => {
+    if (summaryInput.value === "") {
+      cvBody.innerHTML = "";
+    } else {
+      cvBody.innerHTML = `
+          <div class="cv-section">
+            <h3 class="cv-section-title">Professional Summary</h3>
+            <p class="cv-summary">${summaryInput.value}</p>
+          </div>
+        `;
+    }
+  });
+}
