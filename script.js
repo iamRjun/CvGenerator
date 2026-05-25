@@ -17,3 +17,14 @@ buttons.forEach((button, index) => {
     }
   });
 });
+
+const nameInput = document.getElementById("fullName");
+const cvName = document.querySelector(".cv-name");
+
+nameInput.addEventListener("input", () => {
+  if (nameInput.value === "") {
+    cvName.textContent = "Your Name";
+  } else {
+    cvName.textContent = nameInput.value;
+  }
+});
