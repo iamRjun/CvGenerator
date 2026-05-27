@@ -95,11 +95,6 @@ body {
 
 }
 
-.form-preview {
-    overflow-y: auto;
-    height: calc(100vh - 80px);
-}
-
 .section-content {
   display: none;
 }
@@ -178,6 +173,21 @@ body {
     background: rgb(34, 32, 32);
     padding: 3rem;
     overflow: hidden;
+}
+
+.cv-preview {
+    background: #e5e5e5;
+    height: calc(100vh - 80px);
+    padding: 3rem 2rem;
+    overflow-y: auto;
+}
+
+.cv-page {
+    background: #fff;
+    max-width: 850px;
+    min-height: 1100px;
+    margin: 0 auto;
+    box-shadow: 0 10px 40px #00000026;
 }
 
 .cv-name {
