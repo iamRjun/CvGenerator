@@ -203,3 +203,49 @@ if (summaryInput && cvBody) {
     }
   });
 }
+
+const experienceNumber = 1;
+function createWorkForm() {
+  const container = document.createElement("div");
+  container.className = "dynamic-item";
+  container.innerHTML = `
+   <div class="item-header">
+      <span class="item-number">Experience #${experienceNumber}</span>
+      <button class="btn-remove-item" type="button" title="Remove">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Company *</label>
+        <input type="text" class="work-company" placeholder="Company name" value="${escapeHtml(data.company || "")}">
+      </div>
+      <div class="form-group">
+        <label>Position *</label>
+        <input type="text" class="work-position" placeholder="Position" value="${escapeHtml(data.position || "")}">
+      </div>
+      <div class="form-group">
+        <label>Start Date</label>
+        <input type="month" class="work-start-date" value="${data.startDate || ""}">
+      </div>
+      <div class="form-group">
+        <label>End Date</label>
+        <input type="month" class="work-end-date" value="${data.endDate || ""}">
+      </div>
+      <div class="form-group full-width">
+        <label>Description</label>
+        <textarea class="work-description" rows="4" placeholder="Describe your responsibilities and achievements...">${escapeHtml(data.description || "")}</textarea>
+      </div>
+      <div class="form-group full-width">
+        <label class="checkbox-label">
+          <input type="checkbox" class="work-current" ${data.current ? "checked" : ""}>
+          <span>I currently work here</span>
+        </label>
+      </div>
+    </div>
+  `;
+}
+
+buttons.addEventListener("click", () => {});

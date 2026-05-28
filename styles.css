@@ -201,7 +201,7 @@ body {
 }
 
 .cv-title {
-    color: var(--accent-coral);
+    color: #ff6b6b;
     z-index: 1;
     font-size: 1.25rem;
     font-weight: 400;
@@ -223,4 +223,8 @@ body {
     font-size: 0.875rem;
     display: flex;
     gap: 0.5rem;
+}
+
+.cv-body {
+    padding: 2.5rem 3rem;
 }
