@@ -204,11 +204,11 @@ if (summaryInput && cvBody) {
   });
 }
 
-const experienceNumber = 1;
-function createWorkForm() {
-  const container = document.createElement("div");
-  container.className = "dynamic-item";
-  container.innerHTML = `
+let experienceNumber = 1;
+function addWorkExperience() {
+  const workItem = document.createElement("div");
+  workItem.className = "dynamic-item";
+  workItem.innerHTML = `
    <div class="item-header">
       <span class="item-number">Experience #${experienceNumber}</span>
       <button class="btn-remove-item" type="button" title="Remove">
@@ -246,6 +246,11 @@ function createWorkForm() {
       </div>
     </div>
   `;
+  return workItem;
 }
 
-buttons.addEventListener("click", () => {});
+const addworkBtn = document.getElementById("addWorkBtn");
+addworkBtn.addEventListener("click", () => {
+  const container = document.querySelector(".dynamic-section");
+  container.appendChild(addWorkExperience());
+});
