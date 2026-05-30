@@ -220,27 +220,27 @@ function createWorkForm() {
     <div class="form-grid">
       <div class="form-group">
         <label>Company *</label>
-        <input type="text" class="work-company" placeholder="Company name" value="${escapeHtml(data.company || "")}">
+        <input type="text" class="work-company" placeholder="Company">
       </div>
       <div class="form-group">
         <label>Position *</label>
-        <input type="text" class="work-position" placeholder="Position" value="${escapeHtml(data.position || "")}">
+        <input type="text" class="work-position" placeholder="Position">
       </div>
       <div class="form-group">
         <label>Start Date</label>
-        <input type="month" class="work-start-date" value="${data.startDate || ""}">
+        <input type="month" class="work-start-date">
       </div>
       <div class="form-group">
         <label>End Date</label>
-        <input type="month" class="work-end-date" value="${data.endDate || ""}">
+        <input type="month" class="work-end-date">
       </div>
       <div class="form-group full-width">
         <label>Description</label>
-        <textarea class="work-description" rows="4" placeholder="Describe your responsibilities and achievements...">${escapeHtml(data.description || "")}</textarea>
+        <textarea class="work-description" rows="4" placeholder="Describe your responsibilities and achievements..."></textarea>
       </div>
       <div class="form-group full-width">
         <label class="checkbox-label">
-          <input type="checkbox" class="work-current" ${data.current ? "checked" : ""}>
+          <input type="checkbox" class="work-current">
           <span>I currently work here</span>
         </label>
       </div>
