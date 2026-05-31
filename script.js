@@ -2,18 +2,20 @@ const buttons = document.querySelectorAll(".section-header");
 const chevrons = document.querySelectorAll(".chevron");
 
 buttons.forEach((button, index) => {
-  button.addEventListener("click", () => {
+  button.addEventListener("click", (e) => {
+    if (e.target.closest("#addWorkBtn")) return;
+
     const section = button.parentElement;
     const chevron = chevrons[index];
 
     if (section.classList.contains("collapsed")) {
       section.classList.remove("collapsed");
       section.classList.add("open");
-      chevron.classList.add("rotate");
+      if (chevron) chevron.classList.add("rotate");
     } else {
       section.classList.remove("open");
       section.classList.add("collapsed");
-      chevron.classList.remove("rotate");
+      if (chevron) chevron.classList.remove("rotate");
     }
   });
 });
@@ -195,21 +197,22 @@ if (summaryInput && cvBody) {
       cvBody.innerHTML = "";
     } else {
       cvBody.innerHTML = `
-          <div class="cv-section">
-            <h3 class="cv-section-title">Professional Summary</h3>
-            <p class="cv-summary">${summaryInput.value}</p>
-          </div>
-        `;
+        <div class="cv-section">
+          <h3 class="cv-section-title">Professional Summary</h3>
+          <p class="cv-summary">${summaryInput.value}</p>
+        </div>
+      `;
     }
   });
 }
 
-let experienceNumber = 1;
-function addWorkExperience() {
+let experienceCounter = 1;
+
+function createWorkForm(experienceNumber = 1) {
   const workItem = document.createElement("div");
   workItem.className = "dynamic-item";
   workItem.innerHTML = `
-   <div class="item-header">
+    <div class="item-header">
       <span class="item-number">Experience #${experienceNumber}</span>
       <button class="btn-remove-item" type="button" title="Remove">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -246,11 +249,67 @@ function addWorkExperience() {
       </div>
     </div>
   `;
+
+  const removeBtn = workItem.querySelector(".btn-remove-item");
+  removeBtn.addEventListener("click", () => {
+    workItem.remove();
+    const remainingItems = document.querySelectorAll(".dynamic-item");
+    remainingItems.forEach((item, idx) => {
+      const numberSpan = item.querySelector(".item-number");
+      if (numberSpan) {
+        numberSpan.textContent = `Experience #${idx + 1}`;
+      }
+    });
+    experienceCounter = remainingItems.length + 1;
+  });
+
+  const currentCheckbox = workItem.querySelector(".work-current");
+  const endDateInput = workItem.querySelector(".work-end-date");
+  if (currentCheckbox && endDateInput) {
+    currentCheckbox.addEventListener("change", (e) => {
+      endDateInput.disabled = e.target.checked;
+      if (e.target.checked) {
+        endDateInput.value = "";
+      }
+    });
+  }
+
   return workItem;
 }
 
-const addworkBtn = document.getElementById("addWorkBtn");
-addworkBtn.addEventListener("click", () => {
+function addWorkExperience() {
   const container = document.querySelector(".dynamic-section");
-  container.appendChild(addWorkExperience());
+  if (!container) {
+    console.error("Container .dynamic-section not found");
+    return;
+  }
+
+  const newWork = createWorkForm(experienceCounter);
+  container.appendChild(newWork);
+  experienceCounter++;
+  newWork.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function initializeWorkSection() {
+  const container = document.querySelector(".dynamic-section");
+  if (container && container.children.length === 0) {
+    const initialWork = createWorkForm(1);
+    container.appendChild(initialWork);
+    experienceCounter = 2;
+  }
+}
+
+const addWorkBtn = document.getElementById("addWorkBtn");
+if (addWorkBtn) {
+  const newBtn = addWorkBtn.cloneNode(true);
+  addWorkBtn.parentNode.replaceChild(newBtn, addWorkBtn);
+
+  newBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    addWorkExperience();
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  initializeWorkSection();
 });
