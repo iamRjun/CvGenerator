@@ -260,7 +260,7 @@ function createWorkForm(experienceNumber = 1) {
         numberSpan.textContent = `Experience #${idx + 1}`;
       }
     });
-    experienceCounter = remainingItems.length + 1;
+    experienceCounter = remainingItems.length - 1;
   });
 
   const currentCheckbox = workItem.querySelector(".work-current");
@@ -301,12 +301,9 @@ function initializeWorkSection() {
 
 const addWorkBtn = document.getElementById("addWorkBtn");
 if (addWorkBtn) {
-  const newBtn = addWorkBtn.cloneNode(true);
-  addWorkBtn.parentNode.replaceChild(newBtn, addWorkBtn);
-
-  newBtn.addEventListener("click", (e) => {
-    e.stopPropagation();
-    addWorkExperience();
+  addWorkBtn.addEventListener("click", () => {
+    addWorkExperience(experienceCounter);
+    experiencecounter++;
   });
 }
 
