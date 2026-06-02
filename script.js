@@ -210,7 +210,11 @@ let experienceCounter = 1;
 
 // Function to update remove button visibility
 function updateRemoveButtonsVisibility() {
-  const allExperiences = document.querySelectorAll(".dynamic-item");
+  const container = document.querySelector(".dynamic-section");
+  const allExperiences = container.querySelectorAll(".dynamic-item");
+
+  console.log("Experience count:", allExperiences.length);
+
   const showButtons = allExperiences.length > 1;
 
   allExperiences.forEach((exp) => {
