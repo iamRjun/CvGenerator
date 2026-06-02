@@ -208,9 +208,23 @@ if (summaryInput && cvBody) {
 
 let experienceCounter = 1;
 
+// Function to update remove button visibility
+function updateRemoveButtonsVisibility() {
+  const allExperiences = document.querySelectorAll(".dynamic-item");
+  const showButtons = allExperiences.length > 1;
+
+  allExperiences.forEach((exp) => {
+    const btn = exp.querySelector(".btn-remove-item");
+    if (btn) {
+      btn.style.display = showButtons ? "flex" : "none";
+    }
+  });
+}
+
 function createWorkForm(experienceNumber = 1) {
   const workItem = document.createElement("div");
   workItem.className = "dynamic-item";
+
   workItem.innerHTML = `
     <div class="item-header">
       <span class="item-number">Experience #${experienceNumber}</span>
@@ -251,17 +265,20 @@ function createWorkForm(experienceNumber = 1) {
   `;
 
   const removeBtn = workItem.querySelector(".btn-remove-item");
-  removeBtn.addEventListener("click", () => {
-    workItem.remove();
-    const remainingItems = document.querySelectorAll(".dynamic-item");
-    remainingItems.forEach((item, idx) => {
-      const numberSpan = item.querySelector(".item-number");
-      if (numberSpan) {
-        numberSpan.textContent = `Experience #${idx + 1}`;
-      }
+  if (removeBtn) {
+    removeBtn.addEventListener("click", () => {
+      workItem.remove();
+      const remainingItems = document.querySelectorAll(".dynamic-item");
+      remainingItems.forEach((item, idx) => {
+        const numberSpan = item.querySelector(".item-number");
+        if (numberSpan) {
+          numberSpan.textContent = `Experience #${idx + 1}`;
+        }
+      });
+      experienceCounter = remainingItems.length;
+      updateRemoveButtonsVisibility();
     });
-    experienceCounter = remainingItems.length - 1;
-  });
+  }
 
   const currentCheckbox = workItem.querySelector(".work-current");
   const endDateInput = workItem.querySelector(".work-end-date");
@@ -288,6 +305,7 @@ function addWorkExperience() {
   container.appendChild(newWork);
   experienceCounter++;
   newWork.scrollIntoView({ behavior: "smooth", block: "center" });
+  updateRemoveButtonsVisibility();
 }
 
 function initializeWorkSection() {
@@ -297,13 +315,13 @@ function initializeWorkSection() {
     container.appendChild(initialWork);
     experienceCounter = 2;
   }
+  updateRemoveButtonsVisibility();
 }
 
 const addWorkBtn = document.getElementById("addWorkBtn");
 if (addWorkBtn) {
   addWorkBtn.addEventListener("click", () => {
-    addWorkExperience(experienceCounter);
-    experiencecounter++;
+    addWorkExperience();
   });
 }
 
