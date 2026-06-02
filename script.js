@@ -210,17 +210,22 @@ let experienceCounter = 1;
 
 // Function to update remove button visibility
 function updateRemoveButtonsVisibility() {
-  const container = document.querySelector(".dynamic-section");
-  const allExperiences = container.querySelectorAll(".dynamic-item");
+  const workSection = document.querySelector(".form-section .dynamic-section");
+  if (!workSection) return;
 
-  console.log("Experience count:", allExperiences.length);
+  const allExperiences = workSection.querySelectorAll(".dynamic-item");
 
-  const showButtons = allExperiences.length > 1;
-
-  allExperiences.forEach((exp) => {
+  allExperiences.forEach((exp, index) => {
     const btn = exp.querySelector(".btn-remove-item");
     if (btn) {
-      btn.style.display = showButtons ? "flex" : "none";
+      // Hide remove button if only one item, show if more than one
+      btn.style.display = allExperiences.length > 1 ? "flex" : "none";
+    }
+
+    // Update the experience number
+    const numberSpan = exp.querySelector(".item-number");
+    if (numberSpan) {
+      numberSpan.textContent = `Experience #${index + 1}`;
     }
   });
 }
@@ -270,17 +275,22 @@ function createWorkForm(experienceNumber = 1) {
 
   const removeBtn = workItem.querySelector(".btn-remove-item");
   if (removeBtn) {
-    removeBtn.addEventListener("click", () => {
+    removeBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
       workItem.remove();
-      const remainingItems = document.querySelectorAll(".dynamic-item");
-      remainingItems.forEach((item, idx) => {
-        const numberSpan = item.querySelector(".item-number");
-        if (numberSpan) {
-          numberSpan.textContent = `Experience #${idx + 1}`;
-        }
-      });
-      experienceCounter = remainingItems.length;
+
+      // After removal, update visibility and renumber all remaining items
       updateRemoveButtonsVisibility();
+
+      // Update the counter for next addition
+      const container = document.querySelector(
+        ".form-section .dynamic-section",
+      );
+      if (container) {
+        const remainingCount =
+          container.querySelectorAll(".dynamic-item").length;
+        experienceCounter = remainingCount + 1;
+      }
     });
   }
 
@@ -299,7 +309,7 @@ function createWorkForm(experienceNumber = 1) {
 }
 
 function addWorkExperience() {
-  const container = document.querySelector(".dynamic-section");
+  const container = document.querySelector(".form-section .dynamic-section");
   if (!container) {
     console.error("Container .dynamic-section not found");
     return;
@@ -313,18 +323,23 @@ function addWorkExperience() {
 }
 
 function initializeWorkSection() {
-  const container = document.querySelector(".dynamic-section");
+  const container = document.querySelector(".form-section .dynamic-section");
   if (container && container.children.length === 0) {
     const initialWork = createWorkForm(1);
     container.appendChild(initialWork);
     experienceCounter = 2;
+    updateRemoveButtonsVisibility();
   }
-  updateRemoveButtonsVisibility();
 }
 
 const addWorkBtn = document.getElementById("addWorkBtn");
 if (addWorkBtn) {
-  addWorkBtn.addEventListener("click", () => {
+  // Remove existing listeners by cloning
+  const newBtn = addWorkBtn.cloneNode(true);
+  addWorkBtn.parentNode.replaceChild(newBtn, addWorkBtn);
+
+  newBtn.addEventListener("click", (e) => {
+    e.preventDefault();
     addWorkExperience();
   });
 }
