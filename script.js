@@ -218,16 +218,84 @@ function updateRemoveButtonsVisibility() {
   allExperiences.forEach((exp, index) => {
     const btn = exp.querySelector(".btn-remove-item");
     if (btn) {
-      // Hide remove button if only one item, show if more than one
       btn.style.display = allExperiences.length > 1 ? "flex" : "none";
     }
 
-    // Update the experience number
     const numberSpan = exp.querySelector(".item-number");
     if (numberSpan) {
       numberSpan.textContent = `Experience #${index + 1}`;
     }
   });
+}
+
+// Helper function to escape HTML
+function escapeHtml(str) {
+  if (!str) return "";
+  return str.replace(/[&<>]/g, function (m) {
+    if (m === "&") return "&amp;";
+    if (m === "<") return "&lt;";
+    if (m === ">") return "&gt;";
+    return m;
+  });
+}
+
+// Function to render work experience preview
+function renderWorkExperiencePreview() {
+  const workFormsContainer = document.querySelector(
+    ".form-section .dynamic-section",
+  );
+  if (!workFormsContainer) return;
+
+  const allForms = workFormsContainer.querySelectorAll(".dynamic-item");
+  const cvSection = document.querySelector(".cv-section");
+
+  if (!cvSection) return;
+
+  let hasAnyVisible = false;
+  let experiencesHTML = "";
+
+  allForms.forEach((form) => {
+    const company = form.querySelector(".work-company")?.value || "";
+    const position = form.querySelector(".work-position")?.value || "";
+    const startDate = form.querySelector(".work-start-date")?.value || "";
+    const endDate = form.querySelector(".work-end-date")?.value || "";
+    const description = form.querySelector(".work-description")?.value || "";
+    const isCurrent = form.querySelector(".work-current")?.checked || false;
+
+    // Check if should show (company OR position has text)
+    if (company.trim() !== "" || position.trim() !== "") {
+      hasAnyVisible = true;
+
+      // Format date
+      let dateRange = "";
+      if (startDate && isCurrent) {
+        dateRange = `${startDate} - Present`;
+      } else if (startDate && endDate) {
+        dateRange = `${startDate} - ${endDate}`;
+      } else if (startDate) {
+        dateRange = startDate;
+      }
+
+      experiencesHTML += `
+        <div class="cv-item">
+          <div class="cv-item-header">
+            <div>
+              <h3 class="cv-item-title">${escapeHtml(company) || "Position"}</h3>
+              ${position ? `<p class="cv-item-subtitle">${escapeHtml(position)}</p>` : ""}
+            </div>
+            ${dateRange ? `<span class="cv-item-date">${escapeHtml(dateRange)}</span>` : ""}
+          </div>
+          ${description ? `<p class="cv-item-description">${escapeHtml(description)}</p>` : ""}
+        </div>
+      `;
+    }
+  });
+
+  if (hasAnyVisible) {
+    cvSection.innerHTML = `<h2 class="cv-section-title">Work Experience</h2>${experiencesHTML}`;
+  } else {
+    cvSection.innerHTML = "";
+  }
 }
 
 function createWorkForm(experienceNumber = 1) {
@@ -273,16 +341,24 @@ function createWorkForm(experienceNumber = 1) {
     </div>
   `;
 
+  // Add input listeners to all inputs in this workItem
+  const allInputs = workItem.querySelectorAll("input, textarea");
+  allInputs.forEach((input) => {
+    input.addEventListener("input", () => {
+      renderWorkExperiencePreview();
+    });
+    input.addEventListener("change", () => {
+      renderWorkExperiencePreview();
+    });
+  });
+
   const removeBtn = workItem.querySelector(".btn-remove-item");
   if (removeBtn) {
     removeBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       workItem.remove();
-
-      // After removal, update visibility and renumber all remaining items
       updateRemoveButtonsVisibility();
 
-      // Update the counter for next addition
       const container = document.querySelector(
         ".form-section .dynamic-section",
       );
@@ -291,6 +367,8 @@ function createWorkForm(experienceNumber = 1) {
           container.querySelectorAll(".dynamic-item").length;
         experienceCounter = remainingCount + 1;
       }
+
+      renderWorkExperiencePreview();
     });
   }
 
@@ -302,6 +380,7 @@ function createWorkForm(experienceNumber = 1) {
       if (e.target.checked) {
         endDateInput.value = "";
       }
+      renderWorkExperiencePreview();
     });
   }
 
@@ -320,6 +399,7 @@ function addWorkExperience() {
   experienceCounter++;
   newWork.scrollIntoView({ behavior: "smooth", block: "center" });
   updateRemoveButtonsVisibility();
+  renderWorkExperiencePreview();
 }
 
 function initializeWorkSection() {
@@ -329,12 +409,12 @@ function initializeWorkSection() {
     container.appendChild(initialWork);
     experienceCounter = 2;
     updateRemoveButtonsVisibility();
+    renderWorkExperiencePreview();
   }
 }
 
 const addWorkBtn = document.getElementById("addWorkBtn");
 if (addWorkBtn) {
-  // Remove existing listeners by cloning
   const newBtn = addWorkBtn.cloneNode(true);
   addWorkBtn.parentNode.replaceChild(newBtn, addWorkBtn);
 
