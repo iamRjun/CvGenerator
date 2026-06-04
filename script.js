@@ -3,7 +3,8 @@ const chevrons = document.querySelectorAll(".chevron");
 
 buttons.forEach((button, index) => {
   button.addEventListener("click", (e) => {
-    if (e.target.closest("#addWorkBtn")) return;
+    if (e.target.closest("#addWorkBtn") || e.target.closest("#addEducationBtn"))
+      return;
 
     const section = button.parentElement;
     const chevron = chevrons[index];
@@ -206,28 +207,6 @@ if (summaryInput && cvBody) {
   });
 }
 
-let experienceCounter = 1;
-
-// Function to update remove button visibility
-function updateRemoveButtonsVisibility() {
-  const workSection = document.querySelector(".form-section .dynamic-section");
-  if (!workSection) return;
-
-  const allExperiences = workSection.querySelectorAll(".dynamic-item");
-
-  allExperiences.forEach((exp, index) => {
-    const btn = exp.querySelector(".btn-remove-item");
-    if (btn) {
-      btn.style.display = allExperiences.length > 1 ? "flex" : "none";
-    }
-
-    const numberSpan = exp.querySelector(".item-number");
-    if (numberSpan) {
-      numberSpan.textContent = `Experience #${index + 1}`;
-    }
-  });
-}
-
 // Helper function to escape HTML
 function escapeHtml(str) {
   if (!str) return "";
@@ -239,18 +218,31 @@ function escapeHtml(str) {
   });
 }
 
-// Function to render work experience preview
-function renderWorkExperiencePreview() {
+// ========== MASTER RENDER FUNCTION ==========
+function renderAllSections() {
+  const cvSection = document.querySelector(".cv-section");
+  if (!cvSection) return;
+
+  let finalHTML = "";
+
+  // 1. Render Work Experience (always on top)
+  const workHTML = getWorkExperienceHTML();
+  if (workHTML) finalHTML += workHTML;
+
+  // 2. Render Education (below Work Experience)
+  const educationHTML = getEducationHTML();
+  if (educationHTML) finalHTML += educationHTML;
+
+  cvSection.innerHTML = finalHTML;
+}
+
+function getWorkExperienceHTML() {
   const workFormsContainer = document.querySelector(
     ".form-section .dynamic-section",
   );
-  if (!workFormsContainer) return;
+  if (!workFormsContainer) return "";
 
   const allForms = workFormsContainer.querySelectorAll(".dynamic-item");
-  const cvSection = document.querySelector(".cv-section");
-
-  if (!cvSection) return;
-
   let hasAnyVisible = false;
   let experiencesHTML = "";
 
@@ -262,11 +254,9 @@ function renderWorkExperiencePreview() {
     const description = form.querySelector(".work-description")?.value || "";
     const isCurrent = form.querySelector(".work-current")?.checked || false;
 
-    // Check if should show (company OR position has text)
     if (company.trim() !== "" || position.trim() !== "") {
       hasAnyVisible = true;
 
-      // Format date
       let dateRange = "";
       if (startDate && isCurrent) {
         dateRange = `${startDate} - Present`;
@@ -292,10 +282,90 @@ function renderWorkExperiencePreview() {
   });
 
   if (hasAnyVisible) {
-    cvSection.innerHTML = `<h2 class="cv-section-title">Work Experience</h2>${experiencesHTML}`;
-  } else {
-    cvSection.innerHTML = "";
+    return `<h2 class="cv-section-title">Work Experience</h2>${experiencesHTML}`;
   }
+  return "";
+}
+
+function getEducationHTML() {
+  const educationFormsContainer = document.querySelectorAll(
+    ".form-section .dynamic-section",
+  )[1];
+  if (!educationFormsContainer) return "";
+
+  const allForms = educationFormsContainer.querySelectorAll(".dynamic-item");
+  let hasAnyVisible = false;
+  let educationHTML = "";
+
+  allForms.forEach((form) => {
+    const institution = form.querySelector(".edu-institution")?.value || "";
+    const degree = form.querySelector(".edu-degree")?.value || "";
+    const field = form.querySelector(".edu-field")?.value || "";
+    const startDate = form.querySelector(".edu-start-date")?.value || "";
+    const endDate = form.querySelector(".edu-end-date")?.value || "";
+    const isCurrent = form.querySelector(".edu-current")?.checked || false;
+
+    if (institution.trim() !== "" || degree.trim() !== "") {
+      hasAnyVisible = true;
+
+      let dateRange = "";
+      if (startDate && isCurrent) {
+        dateRange = `${startDate} - Present`;
+      } else if (startDate && endDate) {
+        dateRange = `${startDate} - ${endDate}`;
+      } else if (startDate) {
+        dateRange = startDate;
+      }
+
+      let degreeDisplay = "";
+      if (degree && field) {
+        degreeDisplay = `${escapeHtml(degree)} in ${escapeHtml(field)}`;
+      } else if (degree) {
+        degreeDisplay = escapeHtml(degree);
+      } else if (field) {
+        degreeDisplay = escapeHtml(field);
+      }
+
+      educationHTML += `
+        <div class="cv-item">
+          <div class="cv-item-header">
+            <div>
+              <h3 class="cv-item-title">${escapeHtml(institution) || "Institution"}</h3>
+              ${degreeDisplay ? `<p class="cv-item-subtitle">${degreeDisplay}</p>` : ""}
+            </div>
+            ${dateRange ? `<span class="cv-item-date">${escapeHtml(dateRange)}</span>` : ""}
+          </div>
+        </div>
+      `;
+    }
+  });
+
+  if (hasAnyVisible) {
+    return `<h2 class="cv-section-title">Education</h2>${educationHTML}`;
+  }
+  return "";
+}
+
+// ========== WORK EXPERIENCE SECTION ==========
+let experienceCounter = 1;
+
+function updateRemoveButtonsVisibility() {
+  const workSection = document.querySelector(".form-section .dynamic-section");
+  if (!workSection) return;
+
+  const allExperiences = workSection.querySelectorAll(".dynamic-item");
+
+  allExperiences.forEach((exp, index) => {
+    const btn = exp.querySelector(".btn-remove-item");
+    if (btn) {
+      btn.style.display = allExperiences.length > 1 ? "flex" : "none";
+    }
+
+    const numberSpan = exp.querySelector(".item-number");
+    if (numberSpan) {
+      numberSpan.textContent = `Experience #${index + 1}`;
+    }
+  });
 }
 
 function createWorkForm(experienceNumber = 1) {
@@ -341,14 +411,10 @@ function createWorkForm(experienceNumber = 1) {
     </div>
   `;
 
-  // Add input listeners to all inputs in this workItem
   const allInputs = workItem.querySelectorAll("input, textarea");
   allInputs.forEach((input) => {
     input.addEventListener("input", () => {
-      renderWorkExperiencePreview();
-    });
-    input.addEventListener("change", () => {
-      renderWorkExperiencePreview();
+      renderAllSections();
     });
   });
 
@@ -367,8 +433,7 @@ function createWorkForm(experienceNumber = 1) {
           container.querySelectorAll(".dynamic-item").length;
         experienceCounter = remainingCount + 1;
       }
-
-      renderWorkExperiencePreview();
+      renderAllSections();
     });
   }
 
@@ -380,7 +445,7 @@ function createWorkForm(experienceNumber = 1) {
       if (e.target.checked) {
         endDateInput.value = "";
       }
-      renderWorkExperiencePreview();
+      renderAllSections();
     });
   }
 
@@ -389,17 +454,14 @@ function createWorkForm(experienceNumber = 1) {
 
 function addWorkExperience() {
   const container = document.querySelector(".form-section .dynamic-section");
-  if (!container) {
-    console.error("Container .dynamic-section not found");
-    return;
-  }
+  if (!container) return;
 
   const newWork = createWorkForm(experienceCounter);
   container.appendChild(newWork);
   experienceCounter++;
   newWork.scrollIntoView({ behavior: "smooth", block: "center" });
   updateRemoveButtonsVisibility();
-  renderWorkExperiencePreview();
+  renderAllSections();
 }
 
 function initializeWorkSection() {
@@ -409,7 +471,7 @@ function initializeWorkSection() {
     container.appendChild(initialWork);
     experienceCounter = 2;
     updateRemoveButtonsVisibility();
-    renderWorkExperiencePreview();
+    renderAllSections();
   }
 }
 
@@ -417,13 +479,159 @@ const addWorkBtn = document.getElementById("addWorkBtn");
 if (addWorkBtn) {
   const newBtn = addWorkBtn.cloneNode(true);
   addWorkBtn.parentNode.replaceChild(newBtn, addWorkBtn);
-
   newBtn.addEventListener("click", (e) => {
     e.preventDefault();
     addWorkExperience();
   });
 }
 
+// ========== EDUCATION SECTION ==========
+let educationCounter = 1;
+
+function updateEducationRemoveButtonsVisibility() {
+  const educationContainer = document.querySelectorAll(
+    ".form-section .dynamic-section",
+  )[1];
+  if (!educationContainer) return;
+
+  const allEducations = educationContainer.querySelectorAll(".dynamic-item");
+
+  allEducations.forEach((exp, index) => {
+    const btn = exp.querySelector(".btn-remove-item");
+    if (btn) {
+      btn.style.display = allEducations.length > 1 ? "flex" : "none";
+    }
+
+    const numberSpan = exp.querySelector(".item-number");
+    if (numberSpan) {
+      numberSpan.textContent = `Education #${index + 1}`;
+    }
+  });
+}
+
+function createEducationForm(educationNumber = 1) {
+  const educationItem = document.createElement("div");
+  educationItem.className = "dynamic-item";
+
+  educationItem.innerHTML = `
+    <div class="item-header">
+      <span class="item-number">Education #${educationNumber}</span>
+      <button class="btn-remove-item" type="button" title="Remove">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Institution Name *</label>
+        <input type="text" class="edu-institution" placeholder="University Name">
+      </div>
+      <div class="form-group">
+        <label>Degree *</label>
+        <input type="text" class="edu-degree" placeholder="e.g., Bachelor of Science">
+      </div>
+      <div class="form-group">
+        <label>Field of Study</label>
+        <input type="text" class="edu-field" placeholder="e.g., Computer Science">
+      </div>
+      <div class="form-group">
+        <label>Start Date</label>
+        <input type="month" class="edu-start-date">
+      </div>
+      <div class="form-group">
+        <label>End Date</label>
+        <input type="month" class="edu-end-date">
+      </div>
+      <div class="form-group full-width">
+        <label class="checkbox-label">
+          <input type="checkbox" class="edu-current">
+          <span>I currently study here</span>
+        </label>
+      </div>
+    </div>
+  `;
+
+  const allInputs = educationItem.querySelectorAll("input, textarea");
+  allInputs.forEach((input) => {
+    input.addEventListener("input", () => {
+      renderAllSections();
+    });
+  });
+
+  const removeBtn = educationItem.querySelector(".btn-remove-item");
+  if (removeBtn) {
+    removeBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      educationItem.remove();
+      updateEducationRemoveButtonsVisibility();
+
+      const container = document.querySelectorAll(
+        ".form-section .dynamic-section",
+      )[1];
+      if (container) {
+        const remainingCount =
+          container.querySelectorAll(".dynamic-item").length;
+        educationCounter = remainingCount + 1;
+      }
+      renderAllSections();
+    });
+  }
+
+  const currentCheckbox = educationItem.querySelector(".edu-current");
+  const endDateInput = educationItem.querySelector(".edu-end-date");
+  if (currentCheckbox && endDateInput) {
+    currentCheckbox.addEventListener("change", (e) => {
+      endDateInput.disabled = e.target.checked;
+      if (e.target.checked) {
+        endDateInput.value = "";
+      }
+      renderAllSections();
+    });
+  }
+
+  return educationItem;
+}
+
+function addEducation() {
+  const container = document.querySelectorAll(
+    ".form-section .dynamic-section",
+  )[1];
+  if (!container) return;
+
+  const newEducation = createEducationForm(educationCounter);
+  container.appendChild(newEducation);
+  educationCounter++;
+  newEducation.scrollIntoView({ behavior: "smooth", block: "center" });
+  updateEducationRemoveButtonsVisibility();
+  renderAllSections();
+}
+
+function initializeEducationSection() {
+  const container = document.querySelectorAll(
+    ".form-section .dynamic-section",
+  )[1];
+  if (container && container.children.length === 0) {
+    const initialEducation = createEducationForm(1);
+    container.appendChild(initialEducation);
+    educationCounter = 2;
+    updateEducationRemoveButtonsVisibility();
+    renderAllSections();
+  }
+}
+
+const addEducationBtn = document.querySelectorAll(".btn-add-item")[1];
+if (addEducationBtn) {
+  const newBtn = addEducationBtn.cloneNode(true);
+  addEducationBtn.parentNode.replaceChild(newBtn, addEducationBtn);
+  newBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    addEducation();
+  });
+}
+
+// ========== INITIALIZATION ==========
 document.addEventListener("DOMContentLoaded", () => {
   initializeWorkSection();
+  initializeEducationSection();
 });
