@@ -3,7 +3,11 @@ const chevrons = document.querySelectorAll(".chevron");
 
 buttons.forEach((button, index) => {
   button.addEventListener("click", (e) => {
-    if (e.target.closest("#addWorkBtn") || e.target.closest("#addEducationBtn"))
+    if (
+      e.target.closest("#addWorkBtn") ||
+      e.target.closest("#addEducationBtn") ||
+      e.target.closest("#addProjectBtn")
+    )
       return;
 
     const section = button.parentElement;
@@ -74,10 +78,8 @@ function createContactItem(icon, text, fieldType) {
   const contactItem = document.createElement("div");
   contactItem.className = `cv-contact-item ${fieldType}`;
   contactItem.appendChild(icon);
-
   const textNode = document.createTextNode(text);
   contactItem.appendChild(textNode);
-
   return contactItem;
 }
 
@@ -87,16 +89,12 @@ function updateContactField(fieldId, fieldType, icon, getDisplayText) {
   const existingItem = document.querySelector(`.cv-contact-item.${fieldType}`);
 
   if (!input) return;
-
   const value = input.value.trim();
 
   if (value === "") {
-    if (existingItem) {
-      existingItem.remove();
-    }
+    if (existingItem) existingItem.remove();
   } else {
     const displayText = getDisplayText ? getDisplayText(value) : value;
-
     if (existingItem) {
       existingItem.innerHTML = "";
       existingItem.appendChild(icon);
@@ -110,27 +108,18 @@ function updateContactField(fieldId, fieldType, icon, getDisplayText) {
 
 const nameInput = document.getElementById("fullName");
 const cvName = document.querySelector(".cv-name");
-
 if (nameInput && cvName) {
   nameInput.addEventListener("input", () => {
-    if (nameInput.value === "") {
-      cvName.textContent = "Your Name";
-    } else {
-      cvName.textContent = nameInput.value;
-    }
+    cvName.textContent = nameInput.value === "" ? "Your Name" : nameInput.value;
   });
 }
 
 const titleInput = document.getElementById("title");
 const cvTitle = document.querySelector(".cv-title");
-
 if (titleInput && cvTitle) {
   titleInput.addEventListener("input", () => {
-    if (titleInput.value === "") {
-      cvTitle.textContent = "Your Professional Title";
-    } else {
-      cvTitle.textContent = titleInput.value;
-    }
+    cvTitle.textContent =
+      titleInput.value === "" ? "Your Professional Title" : titleInput.value;
   });
 }
 
@@ -192,22 +181,6 @@ if (portfolioInput) {
 const summaryInput = document.getElementById("summary");
 const cvBody = document.querySelector(".cv-body");
 
-if (summaryInput && cvBody) {
-  summaryInput.addEventListener("input", () => {
-    if (summaryInput.value === "") {
-      cvBody.innerHTML = "";
-    } else {
-      cvBody.innerHTML = `
-        <div class="cv-section">
-          <h3 class="cv-section-title">Professional Summary</h3>
-          <p class="cv-summary">${summaryInput.value}</p>
-        </div>
-      `;
-    }
-  });
-}
-
-// Helper function to escape HTML
 function escapeHtml(str) {
   if (!str) return "";
   return str.replace(/[&<>]/g, function (m) {
@@ -222,16 +195,19 @@ function escapeHtml(str) {
 function renderAllSections() {
   const cvSection = document.querySelector(".cv-section");
   if (!cvSection) return;
-
   let finalHTML = "";
 
-  // 1. Render Work Experience (always on top)
   const workHTML = getWorkExperienceHTML();
   if (workHTML) finalHTML += workHTML;
 
-  // 2. Render Education (below Work Experience)
   const educationHTML = getEducationHTML();
   if (educationHTML) finalHTML += educationHTML;
+
+  const skillsHTML = getSkillsHTML();
+  if (skillsHTML) finalHTML += skillsHTML;
+
+  const projectsHTML = getProjectsHTML();
+  if (projectsHTML) finalHTML += projectsHTML;
 
   cvSection.innerHTML = finalHTML;
 }
@@ -241,7 +217,6 @@ function getWorkExperienceHTML() {
     ".form-section .dynamic-section",
   );
   if (!workFormsContainer) return "";
-
   const allForms = workFormsContainer.querySelectorAll(".dynamic-item");
   let hasAnyVisible = false;
   let experiencesHTML = "";
@@ -256,15 +231,10 @@ function getWorkExperienceHTML() {
 
     if (company.trim() !== "" || position.trim() !== "") {
       hasAnyVisible = true;
-
       let dateRange = "";
-      if (startDate && isCurrent) {
-        dateRange = `${startDate} - Present`;
-      } else if (startDate && endDate) {
-        dateRange = `${startDate} - ${endDate}`;
-      } else if (startDate) {
-        dateRange = startDate;
-      }
+      if (startDate && isCurrent) dateRange = `${startDate} - Present`;
+      else if (startDate && endDate) dateRange = `${startDate} - ${endDate}`;
+      else if (startDate) dateRange = startDate;
 
       experiencesHTML += `
         <div class="cv-item">
@@ -281,10 +251,9 @@ function getWorkExperienceHTML() {
     }
   });
 
-  if (hasAnyVisible) {
-    return `<h2 class="cv-section-title">Work Experience</h2>${experiencesHTML}`;
-  }
-  return "";
+  return hasAnyVisible
+    ? `<div class="cv-section"><h2 class="cv-section-title">Work Experience</h2>${experiencesHTML}</div>`
+    : "";
 }
 
 function getEducationHTML() {
@@ -292,7 +261,6 @@ function getEducationHTML() {
     ".form-section .dynamic-section",
   )[1];
   if (!educationFormsContainer) return "";
-
   const allForms = educationFormsContainer.querySelectorAll(".dynamic-item");
   let hasAnyVisible = false;
   let educationHTML = "";
@@ -307,24 +275,16 @@ function getEducationHTML() {
 
     if (institution.trim() !== "" || degree.trim() !== "") {
       hasAnyVisible = true;
-
       let dateRange = "";
-      if (startDate && isCurrent) {
-        dateRange = `${startDate} - Present`;
-      } else if (startDate && endDate) {
-        dateRange = `${startDate} - ${endDate}`;
-      } else if (startDate) {
-        dateRange = startDate;
-      }
+      if (startDate && isCurrent) dateRange = `${startDate} - Present`;
+      else if (startDate && endDate) dateRange = `${startDate} - ${endDate}`;
+      else if (startDate) dateRange = startDate;
 
       let degreeDisplay = "";
-      if (degree && field) {
+      if (degree && field)
         degreeDisplay = `${escapeHtml(degree)} in ${escapeHtml(field)}`;
-      } else if (degree) {
-        degreeDisplay = escapeHtml(degree);
-      } else if (field) {
-        degreeDisplay = escapeHtml(field);
-      }
+      else if (degree) degreeDisplay = escapeHtml(degree);
+      else if (field) degreeDisplay = escapeHtml(field);
 
       educationHTML += `
         <div class="cv-item">
@@ -340,38 +300,76 @@ function getEducationHTML() {
     }
   });
 
-  if (hasAnyVisible) {
-    return `<h2 class="cv-section-title">Education</h2>${educationHTML}`;
-  }
-  return "";
+  return hasAnyVisible
+    ? `<div class="cv-section"><h2 class="cv-section-title">Education</h2>${educationHTML}</div>`
+    : "";
 }
 
-// ========== WORK EXPERIENCE SECTION ==========
+function getSkillsHTML() {
+  const listContainer = document.querySelector(".skills-list");
+  if (!listContainer) return "";
+  const allSkills = listContainer.querySelectorAll(".skill-tag span");
+  if (allSkills.length === 0) return "";
+
+  let skillsHTML = `<div class="cv-section"><h2 class="cv-section-title">Skills</h2><div class="cv-skills">`;
+  allSkills.forEach((skill) => {
+    skillsHTML += `<div class="cv-skill">${escapeHtml(skill.textContent)}</div>`;
+  });
+  skillsHTML += `</div></div>`;
+  return skillsHTML;
+}
+
+function getProjectsHTML() {
+  const projectsContainer = document.querySelectorAll(
+    ".form-section .dynamic-section",
+  )[2];
+  if (!projectsContainer) return "";
+  const allForms = projectsContainer.querySelectorAll(".dynamic-item");
+  let hasAnyVisible = false;
+  let projectsHTML = "";
+
+  allForms.forEach((form) => {
+    const projectName = form.querySelector(".project-name")?.value || "";
+    const description = form.querySelector(".project-description")?.value || "";
+    const technologies = form.querySelector(".project-tech")?.value || "";
+    const projectLink = form.querySelector(".project-link")?.value || "";
+
+    if (projectName.trim() !== "") {
+      hasAnyVisible = true;
+      projectsHTML += `
+        <div class="cv-project">
+          <h3 class="cv-project-name">${escapeHtml(projectName)}</h3>
+          ${description ? `<p class="cv-project-description">${escapeHtml(description)}</p>` : ""}
+          ${technologies ? `<p class="cv-project-tech">Technologies: ${escapeHtml(technologies)}</p>` : ""}
+          ${projectLink ? `<a href="${escapeHtml(projectLink)}" class="cv-project-link" target="_blank" rel="noopener noreferrer">View Project →</a>` : ""}
+        </div>
+      `;
+    }
+  });
+
+  return hasAnyVisible
+    ? `<div class="cv-section"><h2 class="cv-section-title">Projects</h2>${projectsHTML}</div>`
+    : "";
+}
+
+// ========== WORK EXPERIENCE ==========
 let experienceCounter = 1;
 
 function updateRemoveButtonsVisibility() {
   const workSection = document.querySelector(".form-section .dynamic-section");
   if (!workSection) return;
-
   const allExperiences = workSection.querySelectorAll(".dynamic-item");
-
   allExperiences.forEach((exp, index) => {
     const btn = exp.querySelector(".btn-remove-item");
-    if (btn) {
-      btn.style.display = allExperiences.length > 1 ? "flex" : "none";
-    }
-
+    if (btn) btn.style.display = allExperiences.length > 1 ? "flex" : "none";
     const numberSpan = exp.querySelector(".item-number");
-    if (numberSpan) {
-      numberSpan.textContent = `Experience #${index + 1}`;
-    }
+    if (numberSpan) numberSpan.textContent = `Experience #${index + 1}`;
   });
 }
 
 function createWorkForm(experienceNumber = 1) {
   const workItem = document.createElement("div");
   workItem.className = "dynamic-item";
-
   workItem.innerHTML = `
     <div class="item-header">
       <span class="item-number">Experience #${experienceNumber}</span>
@@ -382,40 +380,17 @@ function createWorkForm(experienceNumber = 1) {
       </button>
     </div>
     <div class="form-grid">
-      <div class="form-group">
-        <label>Company *</label>
-        <input type="text" class="work-company" placeholder="Company">
-      </div>
-      <div class="form-group">
-        <label>Position *</label>
-        <input type="text" class="work-position" placeholder="Position">
-      </div>
-      <div class="form-group">
-        <label>Start Date</label>
-        <input type="month" class="work-start-date">
-      </div>
-      <div class="form-group">
-        <label>End Date</label>
-        <input type="month" class="work-end-date">
-      </div>
-      <div class="form-group full-width">
-        <label>Description</label>
-        <textarea class="work-description" rows="4" placeholder="Describe your responsibilities and achievements..."></textarea>
-      </div>
-      <div class="form-group full-width">
-        <label class="checkbox-label">
-          <input type="checkbox" class="work-current">
-          <span>I currently work here</span>
-        </label>
-      </div>
+      <div class="form-group"><label>Company *</label><input type="text" class="work-company" placeholder="Company"></div>
+      <div class="form-group"><label>Position *</label><input type="text" class="work-position" placeholder="Position"></div>
+      <div class="form-group"><label>Start Date</label><input type="month" class="work-start-date"></div>
+      <div class="form-group"><label>End Date</label><input type="month" class="work-end-date"></div>
+      <div class="form-group full-width"><label>Description</label><textarea class="work-description" rows="4" placeholder="Describe your responsibilities and achievements..."></textarea></div>
+      <div class="form-group full-width"><label class="checkbox-label"><input type="checkbox" class="work-current"><span>I currently work here</span></label></div>
     </div>
   `;
 
-  const allInputs = workItem.querySelectorAll("input, textarea");
-  allInputs.forEach((input) => {
-    input.addEventListener("input", () => {
-      renderAllSections();
-    });
+  workItem.querySelectorAll("input, textarea").forEach((input) => {
+    input.addEventListener("input", () => renderAllSections());
   });
 
   const removeBtn = workItem.querySelector(".btn-remove-item");
@@ -424,15 +399,12 @@ function createWorkForm(experienceNumber = 1) {
       e.stopPropagation();
       workItem.remove();
       updateRemoveButtonsVisibility();
-
       const container = document.querySelector(
         ".form-section .dynamic-section",
       );
-      if (container) {
-        const remainingCount =
-          container.querySelectorAll(".dynamic-item").length;
-        experienceCounter = remainingCount + 1;
-      }
+      if (container)
+        experienceCounter =
+          container.querySelectorAll(".dynamic-item").length + 1;
       renderAllSections();
     });
   }
@@ -442,20 +414,16 @@ function createWorkForm(experienceNumber = 1) {
   if (currentCheckbox && endDateInput) {
     currentCheckbox.addEventListener("change", (e) => {
       endDateInput.disabled = e.target.checked;
-      if (e.target.checked) {
-        endDateInput.value = "";
-      }
+      if (e.target.checked) endDateInput.value = "";
       renderAllSections();
     });
   }
-
   return workItem;
 }
 
 function addWorkExperience() {
   const container = document.querySelector(".form-section .dynamic-section");
   if (!container) return;
-
   const newWork = createWorkForm(experienceCounter);
   container.appendChild(newWork);
   experienceCounter++;
@@ -467,8 +435,7 @@ function addWorkExperience() {
 function initializeWorkSection() {
   const container = document.querySelector(".form-section .dynamic-section");
   if (container && container.children.length === 0) {
-    const initialWork = createWorkForm(1);
-    container.appendChild(initialWork);
+    container.appendChild(createWorkForm(1));
     experienceCounter = 2;
     updateRemoveButtonsVisibility();
     renderAllSections();
@@ -485,7 +452,7 @@ if (addWorkBtn) {
   });
 }
 
-// ========== EDUCATION SECTION ==========
+// ========== EDUCATION ==========
 let educationCounter = 1;
 
 function updateEducationRemoveButtonsVisibility() {
@@ -493,70 +460,37 @@ function updateEducationRemoveButtonsVisibility() {
     ".form-section .dynamic-section",
   )[1];
   if (!educationContainer) return;
-
   const allEducations = educationContainer.querySelectorAll(".dynamic-item");
-
   allEducations.forEach((exp, index) => {
     const btn = exp.querySelector(".btn-remove-item");
-    if (btn) {
-      btn.style.display = allEducations.length > 1 ? "flex" : "none";
-    }
-
+    if (btn) btn.style.display = allEducations.length > 1 ? "flex" : "none";
     const numberSpan = exp.querySelector(".item-number");
-    if (numberSpan) {
-      numberSpan.textContent = `Education #${index + 1}`;
-    }
+    if (numberSpan) numberSpan.textContent = `Education #${index + 1}`;
   });
 }
 
 function createEducationForm(educationNumber = 1) {
   const educationItem = document.createElement("div");
   educationItem.className = "dynamic-item";
-
   educationItem.innerHTML = `
     <div class="item-header">
       <span class="item-number">Education #${educationNumber}</span>
       <button class="btn-remove-item" type="button" title="Remove">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M18 6L6 18M6 6l12 12"/>
-        </svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
       </button>
     </div>
     <div class="form-grid">
-      <div class="form-group">
-        <label>Institution Name *</label>
-        <input type="text" class="edu-institution" placeholder="University Name">
-      </div>
-      <div class="form-group">
-        <label>Degree *</label>
-        <input type="text" class="edu-degree" placeholder="e.g., Bachelor of Science">
-      </div>
-      <div class="form-group">
-        <label>Field of Study</label>
-        <input type="text" class="edu-field" placeholder="e.g., Computer Science">
-      </div>
-      <div class="form-group">
-        <label>Start Date</label>
-        <input type="month" class="edu-start-date">
-      </div>
-      <div class="form-group">
-        <label>End Date</label>
-        <input type="month" class="edu-end-date">
-      </div>
-      <div class="form-group full-width">
-        <label class="checkbox-label">
-          <input type="checkbox" class="edu-current">
-          <span>I currently study here</span>
-        </label>
-      </div>
+      <div class="form-group"><label>Institution Name *</label><input type="text" class="edu-institution" placeholder="University Name"></div>
+      <div class="form-group"><label>Degree *</label><input type="text" class="edu-degree" placeholder="e.g., Bachelor of Science"></div>
+      <div class="form-group"><label>Field of Study</label><input type="text" class="edu-field" placeholder="e.g., Computer Science"></div>
+      <div class="form-group"><label>Start Date</label><input type="month" class="edu-start-date"></div>
+      <div class="form-group"><label>End Date</label><input type="month" class="edu-end-date"></div>
+      <div class="form-group full-width"><label class="checkbox-label"><input type="checkbox" class="edu-current"><span>I currently study here</span></label></div>
     </div>
   `;
 
-  const allInputs = educationItem.querySelectorAll("input, textarea");
-  allInputs.forEach((input) => {
-    input.addEventListener("input", () => {
-      renderAllSections();
-    });
+  educationItem.querySelectorAll("input, textarea").forEach((input) => {
+    input.addEventListener("input", () => renderAllSections());
   });
 
   const removeBtn = educationItem.querySelector(".btn-remove-item");
@@ -565,15 +499,12 @@ function createEducationForm(educationNumber = 1) {
       e.stopPropagation();
       educationItem.remove();
       updateEducationRemoveButtonsVisibility();
-
       const container = document.querySelectorAll(
         ".form-section .dynamic-section",
       )[1];
-      if (container) {
-        const remainingCount =
-          container.querySelectorAll(".dynamic-item").length;
-        educationCounter = remainingCount + 1;
-      }
+      if (container)
+        educationCounter =
+          container.querySelectorAll(".dynamic-item").length + 1;
       renderAllSections();
     });
   }
@@ -583,13 +514,10 @@ function createEducationForm(educationNumber = 1) {
   if (currentCheckbox && endDateInput) {
     currentCheckbox.addEventListener("change", (e) => {
       endDateInput.disabled = e.target.checked;
-      if (e.target.checked) {
-        endDateInput.value = "";
-      }
+      if (e.target.checked) endDateInput.value = "";
       renderAllSections();
     });
   }
-
   return educationItem;
 }
 
@@ -598,7 +526,6 @@ function addEducation() {
     ".form-section .dynamic-section",
   )[1];
   if (!container) return;
-
   const newEducation = createEducationForm(educationCounter);
   container.appendChild(newEducation);
   educationCounter++;
@@ -612,15 +539,14 @@ function initializeEducationSection() {
     ".form-section .dynamic-section",
   )[1];
   if (container && container.children.length === 0) {
-    const initialEducation = createEducationForm(1);
-    container.appendChild(initialEducation);
+    container.appendChild(createEducationForm(1));
     educationCounter = 2;
     updateEducationRemoveButtonsVisibility();
     renderAllSections();
   }
 }
 
-const addEducationBtn = document.querySelectorAll(".btn-add-item")[1];
+const addEducationBtn = document.getElementById("addEducationBtn");
 if (addEducationBtn) {
   const newBtn = addEducationBtn.cloneNode(true);
   addEducationBtn.parentNode.replaceChild(newBtn, addEducationBtn);
@@ -630,8 +556,134 @@ if (addEducationBtn) {
   });
 }
 
+// ========== SKILLS ==========
+const skillsContainer = document.querySelector(".skills-container");
+const skillsInput = document.querySelector(".skills-container input");
+const addSkillsBtn = document.querySelector(".skills-container button");
+
+addSkillsBtn.addEventListener("click", () => addToSkillsList());
+
+function addToSkillsList() {
+  const skillText = skillsInput.value.trim();
+  if (skillText === "") return;
+
+  let listContainer = document.querySelector(".skills-list");
+  if (!listContainer) {
+    listContainer = document.createElement("div");
+    listContainer.className = "skills-list";
+    skillsContainer.appendChild(listContainer);
+  }
+
+  const skillTag = document.createElement("div");
+  skillTag.className = "skill-tag";
+  skillTag.innerHTML = `<span>${escapeHtml(skillText)}</span><button type="button">×</button>`;
+
+  skillTag.querySelector("button").addEventListener("click", () => {
+    skillTag.remove();
+    if (listContainer.children.length === 0) listContainer.remove();
+    renderAllSections();
+  });
+
+  listContainer.appendChild(skillTag);
+  skillsInput.value = "";
+  renderAllSections();
+}
+
+// ========== PROJECTS ==========
+let projectCounter = 1;
+
+function updateProjectRemoveButtonsVisibility() {
+  const projectContainer = document.querySelectorAll(
+    ".form-section .dynamic-section",
+  )[2];
+  if (!projectContainer) return;
+  const allProjects = projectContainer.querySelectorAll(".dynamic-item");
+  allProjects.forEach((exp, index) => {
+    const btn = exp.querySelector(".btn-remove-item");
+    if (btn) btn.style.display = allProjects.length > 1 ? "flex" : "none";
+    const numberSpan = exp.querySelector(".item-number");
+    if (numberSpan) numberSpan.textContent = `Project #${index + 1}`;
+  });
+}
+
+function createProjectForm(projectNumber = 1) {
+  const projectItem = document.createElement("div");
+  projectItem.className = "dynamic-item";
+  projectItem.innerHTML = `
+    <div class="item-header">
+      <span class="item-number">Project #${projectNumber}</span>
+      <button class="btn-remove-item" type="button" title="Remove">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="form-grid">
+      <div class="form-group full-width"><label>Project Name *</label><input type="text" class="project-name" placeholder="E-commerce Platform"></div>
+      <div class="form-group full-width"><label>Description</label><textarea class="project-description" rows="3" placeholder="Brief description of the project and your role..."></textarea></div>
+      <div class="form-group"><label>Technologies Used</label><input type="text" class="project-tech" placeholder="React, Node.js, MongoDB"></div>
+      <div class="form-group"><label>Project Link</label><input type="url" class="project-link" placeholder="https://github.com/..."></div>
+    </div>
+  `;
+
+  projectItem.querySelectorAll("input, textarea").forEach((input) => {
+    input.addEventListener("input", () => renderAllSections());
+  });
+
+  const removeBtn = projectItem.querySelector(".btn-remove-item");
+  if (removeBtn) {
+    removeBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      projectItem.remove();
+      updateProjectRemoveButtonsVisibility();
+      const container = document.querySelectorAll(
+        ".form-section .dynamic-section",
+      )[2];
+      if (container)
+        projectCounter = container.querySelectorAll(".dynamic-item").length + 1;
+      renderAllSections();
+    });
+  }
+  return projectItem;
+}
+
+function addProject() {
+  const container = document.querySelectorAll(
+    ".form-section .dynamic-section",
+  )[2];
+  if (!container) return;
+  const newProject = createProjectForm(projectCounter);
+  container.appendChild(newProject);
+  projectCounter++;
+  newProject.scrollIntoView({ behavior: "smooth", block: "center" });
+  updateProjectRemoveButtonsVisibility();
+  renderAllSections();
+}
+
+function initializeProjectsSection() {
+  const container = document.querySelectorAll(
+    ".form-section .dynamic-section",
+  )[2];
+  if (container && container.children.length === 0) {
+    container.appendChild(createProjectForm(1));
+    projectCounter = 2;
+    updateProjectRemoveButtonsVisibility();
+    renderAllSections();
+  }
+}
+
+const addProjectBtn = document.getElementById("addProjectBtn");
+if (addProjectBtn) {
+  const newBtn = addProjectBtn.cloneNode(true);
+  addProjectBtn.parentNode.replaceChild(newBtn, addProjectBtn);
+  newBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    addProject();
+  });
+}
+
 // ========== INITIALIZATION ==========
 document.addEventListener("DOMContentLoaded", () => {
   initializeWorkSection();
   initializeEducationSection();
+  initializeProjectsSection();
+  renderAllSections();
 });

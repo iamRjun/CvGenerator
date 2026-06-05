@@ -1,7 +1,9 @@
 <!doctype html>
-<html>
+<html lang="en">
   <head>
-    <title>Cv Generator</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CV Generator</title>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
@@ -49,11 +51,13 @@
       <div class="form-panel">
         <div class="form-container">
           <h3>Start filling up your Information!</h3>
+
+          <!-- Personal Information Section -->
           <div class="form-section open">
             <button class="section-header">
               <div class="section-title">
-                <span class="section-icon"
-                  ><svg
+                <span class="section-icon">
+                  <svg
                     xmlns="http://www.w3.org/2000/svg"
                     height="30px"
                     viewBox="0 -960 960 960"
@@ -61,11 +65,10 @@
                     fill="currentColor"
                   >
                     <path
-                      d="M367-527q-47-47-47-113t47-113q47-47 113-47t113 47q47 47 47 113t-47 113q-47 47-113 47t-113-47ZM160-160v-112q0-34 
-              17.5-62.5T224-378q62-31 126-46.5T480-440q66 0 130 15.5T736-378q29 15 46.5 43.5T800-272v112H160Zm80-80h480v-32q0-11-5.5-20T700-306q-54-27-109-40.5T480-360q-56 0-111 13.5T260-306q-9 
-              5-14.5 14t-5.5 20v32Zm296.5-343.5Q560-607 560-640t-23.5-56.5Q513-720 480-720t-56.5 23.5Q400-673 400-640t23.5 56.5Q447-560 480-560t56.5-23.5ZM480-640Zm0 400Z"
-                    ></path></svg
-                ></span>
+                      d="M367-527q-47-47-47-113t47-113q47-47 113-47t113 47q47 47 47 113t-47 113q-47 47-113 47t-113-47ZM160-160v-112q0-34 17.5-62.5T224-378q62-31 126-46.5T480-440q66 0 130 15.5T736-378q29 15 46.5 43.5T800-272v112H160Zm80-80h480v-32q0-11-5.5-20T700-306q-54-27-109-40.5T480-360q-56 0-111 13.5T260-306q-9 5-14.5 14t-5.5 20v32Zm296.5-343.5Q560-607 560-640t-23.5-56.5Q513-720 480-720t-56.5 23.5Q400-673 400-640t23.5 56.5Q447-560 480-560t56.5-23.5ZM480-640Zm0 400Z"
+                    ></path>
+                  </svg>
+                </span>
                 <h2>Personal Information</h2>
               </div>
               <svg
@@ -83,8 +86,8 @@
             <div class="section-content">
               <div class="form-grid">
                 <div class="form-group full-width">
-                  <label for="fullName">Full Name *</label
-                  ><input
+                  <label for="fullName">Full Name *</label>
+                  <input
                     id="fullName"
                     placeholder="John Doe"
                     type="text"
@@ -101,8 +104,8 @@
                   />
                 </div>
                 <div class="form-group">
-                  <label for="email">Email *</label
-                  ><input
+                  <label for="email">Email *</label>
+                  <input
                     id="email"
                     placeholder="john@example.com"
                     type="email"
@@ -110,8 +113,8 @@
                   />
                 </div>
                 <div class="form-group">
-                  <label for="phone">Phone</label
-                  ><input
+                  <label for="phone">Phone</label>
+                  <input
                     id="phone"
                     placeholder="+1 (555) 123-4567"
                     type="tel"
@@ -119,8 +122,8 @@
                   />
                 </div>
                 <div class="form-group">
-                  <label for="location">Location</label
-                  ><input
+                  <label for="location">Location</label>
+                  <input
                     id="location"
                     placeholder="San Francisco, CA"
                     type="text"
@@ -128,8 +131,8 @@
                   />
                 </div>
                 <div class="form-group">
-                  <label for="linkedin">LinkedIn</label
-                  ><input
+                  <label for="linkedin">LinkedIn</label>
+                  <input
                     id="linkedin"
                     placeholder="linkedin.com/in/johndoe"
                     type="url"
@@ -137,8 +140,8 @@
                   />
                 </div>
                 <div class="form-group full-width">
-                  <label for="portfolio">Portfolio / Website</label
-                  ><input
+                  <label for="portfolio">Portfolio / Website</label>
+                  <input
                     id="portfolio"
                     placeholder="https://johndoe.com"
                     type="url"
@@ -146,8 +149,8 @@
                   />
                 </div>
                 <div class="form-group full-width">
-                  <label for="summary">Professional Summary</label
-                  ><textarea
+                  <label for="summary">Professional Summary</label>
+                  <textarea
                     id="summary"
                     rows="4"
                     placeholder="A brief overview of your professional background, key achievements, and career objectives..."
@@ -157,12 +160,12 @@
             </div>
           </div>
 
-          <!-- WORK EXPERIENCE SECTION - FIXED -->
+          <!-- Work Experience Section -->
           <div class="form-section collapsed">
             <button class="section-header">
               <div class="section-title">
-                <span class="section-icon"
-                  ><svg
+                <span class="section-icon">
+                  <svg
                     xmlns="http://www.w3.org/2000/svg"
                     height="26px"
                     viewBox="0 -960 960 960"
@@ -170,10 +173,10 @@
                     fill="currentColor"
                   >
                     <path
-                      d="M160-120q-33 0-56.5-23.5T80-200v-440q0-33 23.5-56.5T160-720h160v-80q0-33 23.5-56.5T400-880h160q33 0 
-              56.5 23.5T640-800v80h160q33 0 56.5 23.5T880-640v440q0 33-23.5 56.5T800-120H160Zm0-80h640v-440H160v440Zm240-520h160v-80H400v80ZM160-200v-440 440Z"
-                    ></path></svg
-                ></span>
+                      d="M160-120q-33 0-56.5-23.5T80-200v-440q0-33 23.5-56.5T160-720h160v-80q0-33 23.5-56.5T400-880h160q33 0 56.5 23.5T640-800v80h160q33 0 56.5 23.5T880-640v440q0 33-23.5 56.5T800-120H160Zm0-80h640v-440H160v440Zm240-520h160v-80H400v80ZM160-200v-440 440Z"
+                    ></path>
+                  </svg>
+                </span>
                 <h2>Work Experience</h2>
               </div>
               <svg
@@ -190,7 +193,6 @@
             </button>
             <div class="section-content">
               <div class="dynamic-section"></div>
-              <!-- ADD BUTTON MOVED HERE (was on section-header) -->
               <button id="addWorkBtn" class="btn-add-item" type="button">
                 <svg
                   width="18"
@@ -207,11 +209,12 @@
             </div>
           </div>
 
+          <!-- Education Section -->
           <div class="form-section collapsed">
             <button class="section-header">
               <div class="section-title">
-                <span class="section-icon"
-                  ><svg
+                <span class="section-icon">
+                  <svg
                     xmlns="http://www.w3.org/2000/svg"
                     height="30px"
                     viewBox="0 -960 960 960"
@@ -220,8 +223,9 @@
                   >
                     <path
                       d="M480-120 200-272v-240L40-600l440-240 440 240v320h-80v-276l-80 44v240L480-120Zm0-332 274-148-274-148-274 148 274 148Zm0 241 200-108v-151L480-360 280-470v151l200 108Zm0-241Zm0 90Zm0 0Z"
-                    ></path></svg
-                ></span>
+                    ></path>
+                  </svg>
+                </span>
                 <h2>Education</h2>
               </div>
               <svg
@@ -238,7 +242,7 @@
             </button>
             <div class="section-content">
               <div class="dynamic-section"></div>
-              <button class="btn-add-item" type="button">
+              <button id="addEducationBtn" class="btn-add-item" type="button">
                 <svg
                   width="18"
                   height="18"
@@ -247,16 +251,19 @@
                   stroke="currentColor"
                   stroke-width="2"
                 >
-                  <path d="M12 5v14M5 12h14"></path></svg
-                >Add Education
+                  <path d="M12 5v14M5 12h14"></path>
+                </svg>
+                Add Education
               </button>
             </div>
           </div>
+
+          <!-- Skills Section -->
           <div class="form-section collapsed">
             <button class="section-header">
               <div class="section-title">
-                <span class="section-icon"
-                  ><svg
+                <span class="section-icon">
+                  <svg
                     xmlns="http://www.w3.org/2000/svg"
                     height="30px"
                     viewBox="0 -960 960 960"
@@ -265,8 +272,9 @@
                   >
                     <path
                       d="m480-336 128-184H494l80-280H360v320h120v144ZM400-80v-320H280v-480h400l-80 280h160L400-80Zm80-400H360h120Z"
-                    ></path></svg
-                ></span>
+                    ></path>
+                  </svg>
+                </span>
                 <h2>Skills</h2>
               </div>
               <svg
@@ -282,22 +290,25 @@
               </svg>
             </button>
             <div class="section-content">
-              <div>
+              <div class="skills-container">
                 <div class="skills-input-container">
                   <input
                     placeholder="e.g., JavaScript, React, Node.js"
                     type="text"
                     value=""
-                  /><button type="button">Add</button>
+                  />
+                  <button type="button">Add</button>
                 </div>
               </div>
             </div>
           </div>
+
+          <!-- Projects Section -->
           <div class="form-section collapsed">
             <button class="section-header">
               <div class="section-title">
-                <span class="section-icon"
-                  ><svg
+                <span class="section-icon">
+                  <svg
                     xmlns="http://www.w3.org/2000/svg"
                     height="30px"
                     viewBox="0 -960 960 960"
@@ -305,12 +316,10 @@
                     fill="currentColor"
                   >
                     <path
-                      d="m226-559 78 33q14-28 29-54t33-52l-56-11-84 84Zm142 83 114 113q42-16 90-49t90-75q70-70 109.5-155.5T806-800q-72-5-158 
-              34.5T492-656q-42 42-75 90t-49 90Zm155-121.5q0-33.5 23-56.5t57-23q34 0 57 23t23 56.5q0 33.5-23 56.5t-57 23q-34 0-57-23t-23-56.5ZM565-220l84-84-11-56q-26 18-52 32.5T532-299l33 
-              79Zm313-653q19 121-23.5 235.5T708-419l20 99q4 20-2 39t-20 33L538-80l-84-197-171-171-197-84 167-168q14-14 33.5-20t39.5-2l99 20q104-104 218-147t235-24ZM157-321q35-35 85.5-35.5T328-322q35 35 34.5 85.5T327-151q-25 25-83.5 43T82-76q14-103 32-161.5t43-83.5Zm57 56q-10 10-20 
-              36.5T180-175q27-4 53.5-13.5T270-208q12-12 13-29t-11-29q-12-12-29-11.5T214-265Z"
-                    ></path></svg
-                ></span>
+                      d="m226-559 78 33q14-28 29-54t33-52l-56-11-84 84Zm142 83 114 113q42-16 90-49t90-75q70-70 109.5-155.5T806-800q-72-5-158 34.5T492-656q-42 42-75 90t-49 90Zm155-121.5q0-33.5 23-56.5t57-23q34 0 57 23t23 56.5q0 33.5-23 56.5t-57 23q-34 0-57-23t-23-56.5ZM565-220l84-84-11-56q-26 18-52 32.5T532-299l33 79Zm313-653q19 121-23.5 235.5T708-419l20 99q4 20-2 39t-20 33L538-80l-84-197-171-171-197-84 167-168q14-14 33.5-20t39.5-2l99 20q104-104 218-147t235-24ZM157-321q35-35 85.5-35.5T328-322q35 35 34.5 85.5T327-151q-25 25-83.5 43T82-76q14-103 32-161.5t43-83.5Zm57 56q-10 10-20 36.5T180-175q27-4 53.5-13.5T270-208q12-12 13-29t-11-29q-12-12-29-11.5T214-265Z"
+                    ></path>
+                  </svg>
+                </span>
                 <h2>Projects</h2>
               </div>
               <svg
@@ -326,58 +335,20 @@
               </svg>
             </button>
             <div class="section-content">
-              <div class="dynamic-section work-section">
-                <div class="dynamic-item">
-                  <div class="item-header">
-                    <span class="item-number">Project #1</span>
-                  </div>
-                  <div class="form-grid">
-                    <div class="form-group full-width">
-                      <label>Project Name *</label
-                      ><input
-                        placeholder="E-commerce Platform"
-                        type="text"
-                        value=""
-                      />
-                    </div>
-                    <div class="form-group full-width">
-                      <label>Description</label
-                      ><textarea
-                        rows="3"
-                        placeholder="Brief description of the project and your role..."
-                      ></textarea>
-                    </div>
-                    <div class="form-group">
-                      <label>Technologies Used</label
-                      ><input
-                        placeholder="React, Node.js, MongoDB"
-                        type="text"
-                        value=""
-                      />
-                    </div>
-                    <div class="form-group">
-                      <label>Project Link</label
-                      ><input
-                        placeholder="https://github.com/..."
-                        type="url"
-                        value=""
-                      />
-                    </div>
-                  </div>
-                </div>
-                <button class="btn-add-item" type="button">
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <path d="M12 5v14M5 12h14"></path></svg
-                  >Add Project
-                </button>
-              </div>
+              <div class="dynamic-section"></div>
+              <button id="addProjectBtn" class="btn-add-item" type="button">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M12 5v14M5 12h14"></path>
+                </svg>
+                Add Project
+              </button>
             </div>
           </div>
         </div>
