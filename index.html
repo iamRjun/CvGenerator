@@ -4,9 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>CV Generator</title>
+    <!-- Main styles for screen -->
     <link rel="stylesheet" href="./styles.css" />
+    <!-- Print styles - only applies when printing -->
+    <link rel="stylesheet" href="./print.css" media="print" />
+    <!-- Libraries for PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   </head>
   <body>
+    <!-- Header Section -->
     <div class="header">
       <div class="logo-icon">CV</div>
       <div class="info">
@@ -14,6 +21,7 @@
         <p>Build your professional story</p>
       </div>
       <div class="actions">
+        <!-- Print button -->
         <button class="btn-first">
           <svg
             width="18"
@@ -30,6 +38,7 @@
           </svg>
           print
         </button>
+        <!-- Download PDF button -->
         <button class="btn-second">
           <svg
             width="18"
@@ -47,12 +56,15 @@
         </button>
       </div>
     </div>
+
+    <!-- Main Container: Form Panel + Preview Panel -->
     <div class="main-container">
+      <!-- Left Side: Form Panel -->
       <div class="form-panel">
         <div class="form-container">
           <h3>Start filling up your Information!</h3>
 
-          <!-- Personal Information Section -->
+          <!-- PERSONAL INFORMATION SECTION -->
           <div class="form-section open">
             <button class="section-header">
               <div class="section-title">
@@ -160,7 +172,7 @@
             </div>
           </div>
 
-          <!-- Work Experience Section -->
+          <!-- WORK EXPERIENCE SECTION -->
           <div class="form-section collapsed">
             <button class="section-header">
               <div class="section-title">
@@ -209,7 +221,7 @@
             </div>
           </div>
 
-          <!-- Education Section -->
+          <!-- EDUCATION SECTION -->
           <div class="form-section collapsed">
             <button class="section-header">
               <div class="section-title">
@@ -258,7 +270,7 @@
             </div>
           </div>
 
-          <!-- Skills Section -->
+          <!-- SKILLS SECTION -->
           <div class="form-section collapsed">
             <button class="section-header">
               <div class="section-title">
@@ -303,7 +315,7 @@
             </div>
           </div>
 
-          <!-- Projects Section -->
+          <!-- PROJECTS SECTION -->
           <div class="form-section collapsed">
             <button class="section-header">
               <div class="section-title">
@@ -353,6 +365,8 @@
           </div>
         </div>
       </div>
+
+      <!-- Right Side: CV Preview Panel -->
       <div class="cv-preview">
         <div class="cv-page">
           <div class="cv-header">
@@ -366,6 +380,7 @@
         </div>
       </div>
     </div>
+
     <script src="./script.js"></script>
   </body>
 </html>

@@ -1,0 +1,83 @@
+/* print.css - Only applies when printing */
+
+/* Hide everything except the CV */
+.header,
+.form-panel,
+.actions,
+.btn-first,
+.btn-second,
+.form-container,
+.main-container .form-panel,
+.btn-add-item,
+.btn-remove-item,
+.skills-input-container button,
+.section-header {
+  display: none !important;
+}
+
+/* Make CV fill the printable area */
+.main-container {
+  display: block !important;
+  background: white !important;
+  grid-template-columns: 1fr !important;
+}
+
+.cv-preview {
+  padding: 0 !important;
+  height: auto !important;
+  overflow: visible !important;
+  background: white !important;
+}
+
+.cv-page {
+  box-shadow: none !important;
+  margin: 0 auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: auto !important;
+}
+
+/* Adjust CV internal spacing for print */
+.cv-header {
+  padding: 1.5rem !important;
+}
+
+.cv-body {
+  padding: 1.5rem !important;
+}
+
+/* Keep colors when printing */
+.cv-header {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.cv-skill {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.cv-item:before,
+.cv-project:before {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* Prevent breaking across pages */
+.cv-item,
+.cv-project,
+.cv-section {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+/* Page size and margins */
+@page {
+  size: A4;
+  margin: 1.5cm;
+}
+
+/* Remove extra spacing at page breaks */
+.cv-section:last-child {
+  margin-bottom: 0;
+}

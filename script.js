@@ -1,8 +1,145 @@
+// PRINT FUNCTIONALITY
+const printBtn = document.querySelector(".btn-first");
+if (printBtn) {
+  printBtn.addEventListener("click", () => {
+    window.print();
+  });
+}
+
+// PDF DOWNLOAD FUNCTIONALITY
+const downloadBtn = document.querySelector(".btn-second");
+if (downloadBtn) {
+  downloadBtn.addEventListener("click", () => {
+    downloadCVAsPDF();
+  });
+}
+
+function downloadCVAsPDF() {
+  const cvPage = document.querySelector(".cv-page");
+  if (!cvPage) {
+    alert("CV page not found");
+    return;
+  }
+
+  // Show loading indicator
+  const loader = showLoadingIndicator();
+
+  // Store original styles to restore later
+  const originalStyles = {
+    width: cvPage.style.width,
+    minHeight: cvPage.style.minHeight,
+    boxShadow: cvPage.style.boxShadow,
+    margin: cvPage.style.margin,
+    background: cvPage.style.background,
+    padding: cvPage.style.padding,
+  };
+
+  // Prepare CV page for capture
+  cvPage.style.width = "850px";
+  cvPage.style.minHeight = "auto";
+  cvPage.style.boxShadow = "none";
+  cvPage.style.margin = "0 auto";
+  cvPage.style.background = "white";
+
+  // Small delay to ensure styles are applied
+  setTimeout(() => {
+    html2canvas(cvPage, {
+      scale: 2.5,
+      backgroundColor: "#ffffff",
+      logging: false,
+      useCORS: true,
+      windowWidth: cvPage.scrollWidth,
+      windowHeight: cvPage.scrollHeight,
+    })
+      .then((canvas) => {
+        const { jsPDF } = window.jspdf;
+        const imgWidth = 210; // A4 width in mm
+        const pageHeight = 297; // A4 height in mm
+        const imgHeight = (canvas.height * imgWidth) / canvas.width;
+        const imgData = canvas.toDataURL("image/png");
+        const pdf = new jsPDF("p", "mm", "a4");
+
+        if (imgHeight <= pageHeight) {
+          pdf.addImage(imgData, "PNG", 0, 0, imgWidth, imgHeight);
+        } else {
+          let heightLeft = imgHeight;
+          let position = 0;
+          pdf.addImage(imgData, "PNG", 0, position, imgWidth, imgHeight);
+          heightLeft -= pageHeight;
+          position -= pageHeight;
+          while (heightLeft > 0) {
+            pdf.addPage();
+            pdf.addImage(imgData, "PNG", 0, position, imgWidth, imgHeight);
+            heightLeft -= pageHeight;
+            position -= pageHeight;
+          }
+        }
+
+        pdf.save("my-cv.pdf");
+        restoreStyles(cvPage, originalStyles);
+        removeLoadingIndicator(loader);
+      })
+      .catch((error) => {
+        console.error("PDF generation error:", error);
+        alert("There was an error generating the PDF. Please try again.");
+        restoreStyles(cvPage, originalStyles);
+        removeLoadingIndicator(loader);
+      });
+  }, 100);
+}
+
+// Helper function to show loading indicator
+function showLoadingIndicator() {
+  const loader = document.createElement("div");
+  loader.id = "pdf-loader";
+  loader.innerHTML = `
+    <div class="loader-content">
+      <div class="loader-spinner"></div>
+      <p>Generating PDF...</p>
+      <p class="loader-note">Please wait, this may take a few seconds.</p>
+    </div>
+  `;
+  loader.style.cssText = `
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    font-family: system-ui, sans-serif;
+  `;
+  document.body.appendChild(loader);
+  return loader;
+}
+
+// Helper function to remove loading indicator
+function removeLoadingIndicator(loader) {
+  if (loader && loader.remove) {
+    loader.remove();
+  }
+}
+
+// Helper function to restore original styles
+function restoreStyles(element, styles) {
+  element.style.width = styles.width;
+  element.style.minHeight = styles.minHeight;
+  element.style.boxShadow = styles.boxShadow;
+  element.style.margin = styles.margin;
+  element.style.background = styles.background;
+  element.style.padding = styles.padding;
+}
+
+// ========== SECTION COLLAPSE ==========
 const buttons = document.querySelectorAll(".section-header");
 const chevrons = document.querySelectorAll(".chevron");
 
 buttons.forEach((button, index) => {
   button.addEventListener("click", (e) => {
+    // Prevent collapse when clicking on add buttons
     if (
       e.target.closest("#addWorkBtn") ||
       e.target.closest("#addEducationBtn") ||
@@ -25,6 +162,7 @@ buttons.forEach((button, index) => {
   });
 });
 
+// ICON FUNCTIONS
 function createIcon(pathsData, width = 18, height = 18) {
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   svg.setAttribute("width", width);
@@ -48,10 +186,10 @@ function createIcon(pathsData, width = 18, height = 18) {
     path.setAttribute("d", pathsData);
     svg.appendChild(path);
   }
-
   return svg;
 }
 
+// SVG paths for contact icons
 const emailPaths = [
   "M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z",
   "M22 6l-10 7L2 6",
@@ -74,6 +212,7 @@ const linkedinPaths = [
 const portfolioPath =
   "M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z";
 
+// Contact item functions
 function createContactItem(icon, text, fieldType) {
   const contactItem = document.createElement("div");
   contactItem.className = `cv-contact-item ${fieldType}`;
@@ -106,6 +245,7 @@ function updateContactField(fieldId, fieldType, icon, getDisplayText) {
   }
 }
 
+// PERSONAL INFO
 const nameInput = document.getElementById("fullName");
 const cvName = document.querySelector(".cv-name");
 if (nameInput && cvName) {
@@ -178,9 +318,21 @@ if (portfolioInput) {
   });
 }
 
+// Professional Summary
 const summaryInput = document.getElementById("summary");
-const cvBody = document.querySelector(".cv-body");
 
+function getSummaryHTML() {
+  const summaryText = summaryInput?.value.trim() || "";
+  if (summaryText === "") return "";
+  return `
+    <div class="cv-section">
+      <h2 class="cv-section-title">Professional Summary</h2>
+      <p class="cv-summary">${escapeHtml(summaryText)}</p>
+    </div>
+  `;
+}
+
+// HELPER FUNCTIONS
 function escapeHtml(str) {
   if (!str) return "";
   return str.replace(/[&<>]/g, function (m) {
@@ -191,27 +343,43 @@ function escapeHtml(str) {
   });
 }
 
-// ========== MASTER RENDER FUNCTION ==========
+// MASTER RENDER FUNCTION
 function renderAllSections() {
   const cvSection = document.querySelector(".cv-section");
   if (!cvSection) return;
   let finalHTML = "";
 
+  // Add Professional Summary first (above work experience)
+  const summaryHTML = getSummaryHTML();
+  if (summaryHTML) finalHTML += summaryHTML;
+
+  // Then Work Experience
   const workHTML = getWorkExperienceHTML();
   if (workHTML) finalHTML += workHTML;
 
+  // Then Education
   const educationHTML = getEducationHTML();
   if (educationHTML) finalHTML += educationHTML;
 
+  // Then Skills
   const skillsHTML = getSkillsHTML();
   if (skillsHTML) finalHTML += skillsHTML;
 
+  // Then Projects
   const projectsHTML = getProjectsHTML();
   if (projectsHTML) finalHTML += projectsHTML;
 
   cvSection.innerHTML = finalHTML;
 }
 
+// Add event listener for summary input
+if (summaryInput) {
+  summaryInput.addEventListener("input", () => {
+    renderAllSections();
+  });
+}
+
+// WORK EXPERIENCE HTML GENERATION
 function getWorkExperienceHTML() {
   const workFormsContainer = document.querySelector(
     ".form-section .dynamic-section",
@@ -256,6 +424,7 @@ function getWorkExperienceHTML() {
     : "";
 }
 
+// EDUCATION HTML GENERATION
 function getEducationHTML() {
   const educationFormsContainer = document.querySelectorAll(
     ".form-section .dynamic-section",
@@ -305,6 +474,7 @@ function getEducationHTML() {
     : "";
 }
 
+// SKILLS HTML GENERATION
 function getSkillsHTML() {
   const listContainer = document.querySelector(".skills-list");
   if (!listContainer) return "";
@@ -319,6 +489,7 @@ function getSkillsHTML() {
   return skillsHTML;
 }
 
+// PROJECTS HTML GENERATION
 function getProjectsHTML() {
   const projectsContainer = document.querySelectorAll(
     ".form-section .dynamic-section",
@@ -352,7 +523,7 @@ function getProjectsHTML() {
     : "";
 }
 
-// ========== WORK EXPERIENCE ==========
+// WORK EXPERIENCE DYNAMIC FORMS
 let experienceCounter = 1;
 
 function updateRemoveButtonsVisibility() {
@@ -452,7 +623,7 @@ if (addWorkBtn) {
   });
 }
 
-// ========== EDUCATION ==========
+// EDUCATION DYNAMIC FORMS
 let educationCounter = 1;
 
 function updateEducationRemoveButtonsVisibility() {
@@ -556,7 +727,7 @@ if (addEducationBtn) {
   });
 }
 
-// ========== SKILLS ==========
+// SKILLS DYNAMIC FORMS
 const skillsContainer = document.querySelector(".skills-container");
 const skillsInput = document.querySelector(".skills-container input");
 const addSkillsBtn = document.querySelector(".skills-container button");
@@ -589,7 +760,7 @@ function addToSkillsList() {
   renderAllSections();
 }
 
-// ========== PROJECTS ==========
+// PROJECTS DYNAMIC FORMS
 let projectCounter = 1;
 
 function updateProjectRemoveButtonsVisibility() {
@@ -680,7 +851,7 @@ if (addProjectBtn) {
   });
 }
 
-// ========== INITIALIZATION ==========
+// INITIALIZATION
 document.addEventListener("DOMContentLoaded", () => {
   initializeWorkSection();
   initializeEducationSection();
